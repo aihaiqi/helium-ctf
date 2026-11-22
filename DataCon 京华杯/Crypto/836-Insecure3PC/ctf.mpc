@@ -1,0 +1,8 @@
+from Compiler.types import sint
+
+a = sint.get_input_from(0)
+b = sint.get_input_from(1)
+c = sint.get_input_from(2)
+
+product = (a * b) * c
+product.reveal_to(1).binary_output()

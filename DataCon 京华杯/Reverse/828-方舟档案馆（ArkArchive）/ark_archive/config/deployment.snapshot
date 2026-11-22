@@ -1,0 +1,47 @@
+# deployment.snapshot -- release timeline maintained by platform ops
+service: ark-archive-service
+
+releases:
+  - version: v2.1.4
+    date: 2026-04-02
+    build_id: 3e91af07
+    notes: baseline archive toolset (9 tools registered, archive.reconcile served the nightly reconcile job)
+
+  - version: v2.2.0
+    date: 2026-06-19
+    build_id: b51c02aa
+    notes: >
+      archive.reconcile.job toolset serves the nightly reconcile pass;
+      members: archive.list, archive.search, archive.verify, archive.reconcile
+
+  - version: v2.3.0
+    date: 2026-09-14
+    build_time: 2026-09-14T03:21:07Z
+    build_id: 8f4c1ab2
+    changes:
+      - id: CHG-2214
+        actor: platform-ops
+        action: delist_tool
+        tool: archive.reconcile
+        detail: >
+          Removed archive.reconcile from every toolset and from
+          tools/list output.  The compiled-in registry entry was
+          retained; registry cleanup is scheduled for v2.4 under ARC-1188
+          (still open at the time of INC-2026-0917-04).
+        verification: |
+          post-change tools/list shows no archive.reconcile for any toolset;
+          nightly job re-validated on 2026-09-14 (passed -- see audit.log).
+
+  - version: v2.3.1
+    date: 2026-09-16
+    build_time: 2026-09-16T11:48:33Z
+    build_id: c73d90e4
+    changes:
+      - id: CHG-2231
+        actor: platform-ops
+        action: patch
+        area: tools/call authorization
+        detail: >
+          Authorization tightening (ARC-1201): calls for tools outside
+          the session's toolset now answer -32010 (E_TOOLSET_AUTHZ).
+          Normal listed tools are unaffected.

@@ -1,0 +1,29 @@
+Use the endpoint shown on the challenge page.
+
+For an interactive TCP connection (Python 3, no extra dependencies):
+  python raw_term.py HOST PORT
+
+On systems where Python 3 is named python3:
+  python3 raw_term.py HOST PORT
+
+Run this directly in your terminal, without a text pipeline. The client
+forwards terminal bytes immediately, disables local line editing and echo,
+and restores the console when the server disconnects. Use exit in the box
+shell to leave. It does not implement display protocols or answer tasks.
+
+Before starting the first three programs, use 120 columns and 36 rows.
+
+You may also use your own client:
+  nc HOST PORT
+
+Its terminal input must be forwarded immediately in both directions. If
+commands appear twice or terminal replies are printed as text, use raw_term.py
+or configure your client's raw input and local echo settings.
+
+If the competition explicitly provides a TLS/SNI endpoint:
+  openssl s_client -quiet -connect HOST:PORT -servername HOST
+
+raw_term.py handles plain TCP only. For a TLS endpoint, follow the competition's
+secure-transport instructions; do not send plain TCP directly to its TLS port.
+
+The box provides its own help.

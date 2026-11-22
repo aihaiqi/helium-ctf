@@ -1,0 +1,21 @@
+# ark-archive-service -- deployment configuration (v2.3.0)
+service:
+  name: ark-archive-service
+  version: 2.3.0
+  transport: stdio            # JSON-RPC 2.0 lines, fronted by ark-gateway in production
+  control_sidecar: ark-control.sock   # session tokens are issued here, never on disk
+
+tools:
+  registry: compiled-in       # tool set is part of the binary
+  toolsets_file: config/toolsets.json
+  list_page_size: 4
+  output_limit: 2048          # tool result text is truncated at this size (policy SEC-114)
+
+pack_store:
+  path: evidence/archive.pack
+  format: arkpack
+  block_size: 4096
+
+logging:
+  audit: evidence/audit.log
+  level: info

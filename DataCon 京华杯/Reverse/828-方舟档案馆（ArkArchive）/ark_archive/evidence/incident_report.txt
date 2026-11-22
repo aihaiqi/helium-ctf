@@ -1,0 +1,81 @@
+INC-2026-0917-04                      analyst field notes (working copy)
+=====================================================================
+analyst       : u.mira.chen (security-engineering)
+status        : unresolved -- recovery blocked on the seal alignment
+related change: CHG-2214 (delist), CHG-2231 (dispatch fix)
+related tasks : ARC-1150 (ARK-7734 retention wipe), ARC-1188 (registry
+                cleanup), ARC-1201 (dispatch enforcement, done)
+
+[07:40] what happened
+  On 2026-09-15 02:14 UTC svc-archive-legacy ran its nightly job on
+  v2.3.0 and invoked archive.reconcile -- a tool that should not
+  exist anymore.  The session's tools/list advertises exactly three
+  tools and archive.reconcile is not among them
+  (evidence/session_02.jsonl, id 2); the call still returned success
+  (same capture, id 4).  Why the call passes authorization is not
+  explained by anything on disk: the toolset tables contain no such
+  member, and v2.3.0's release notes claim registry cleanup shipped
+  (it did not).  Establishing the mechanism is exactly what this
+  review owes the change board.
+  v2.3.1 (CHG-2231) closes the incident window and answers
+  E_TOOLSET_AUTHZ (-32010), normal tools unaffected
+  (audit 2026-09-16T12:10:19Z).
+  Pointing at the exact routines is binary work: the shipped builds
+  carry no symbol table, so the writeup has to name them from the
+  disassembly, not from a symbol list.
+
+[08:05] the capture does not contain the phrase
+  The reconcile output hits the 2048-byte policy limit mid-ledger.
+  What survives is ledger rows and trailing policy/snapshot lines:
+  no payload block, no per-job seed, and no job receipt anywhere --
+  audit.log has no receipt event either (receipt retention was
+  dropped in the v2.3 rewrite; the vendor cannot tell us why).
+  So the phrase the job reconstructed is not recoverable from the
+  logs.  It has to be rebuilt from the service binary's own
+  materials.
+
+[09:12] vault.bin is a decoy, marked as one
+  We opened vault.bin with the standing key.  Its payload_tail
+  announces itself: "_fake_flag_do_not_submit}".  The paperwork
+  agrees twice over: the job id it cites (rc-20260915-0339) appears
+  nowhere in audit.log, and its ticket ARC-1149 was closed on
+  2026-09-12 with "no vaults pending seal".  vault.bin is a stale
+  v2.1-era decoy that the cleanup pass tagged in place instead of
+  deleting.  Standing rule for this incident: a tail carrying a
+  fake tag is never answer material, whatever else it cites.
+
+[09:58] rescue copies
+  The index rewrite inside archive.pack (self-stamped 02:15:47)
+  lists three rescue entries that the 02:15:11 audit snapshot line
+  (entries=5) knows nothing about.  All three cite the same job /
+  ticket / sealing identity, so the paperwork will not pick between
+  them.  One of them is the live copy; two are not; and the tombstone
+  is a decoy.
+
+[10:20] sweeping alignments without the plate
+  We swept every alignment 0..63 against vault.bin: sixty-four tries,
+  all rejected (evidence/seal_attempts.jsonl).  We did not sweep the
+  rescue copies: without the day's alignment there is no way to
+  check a try locally, so a sweep is guesswork with extra steps.
+
+[11:03] blocked
+  The sealing layer folds the day's wheel alignment into the
+  standing key -- one byte, derived from a count on the seal-room
+  plate, fixture 8f4c1ab2.  It is attached at
+  metadata/calibration.plate.  The count itself has to be done by
+  hand: the etched cells merge under OCR, and the fixture's own
+  legend insists the zero mark owns its cell.  Until somebody counts
+  that figure, we cannot say which reading completes the phrase or
+  which rescue copy is live.  Recovering ARK-7734 stays open.
+
+evidence index
+  evidence/session_01.jsonl     analyst reference session (u.mira.chen, v2.3.0)
+  evidence/session_02.jsonl     incident session (svc-archive-legacy)
+  evidence/session_03.jsonl     gateway session capture
+  evidence/audit.log            service audit trail 2026-09-08 .. 2026-09-17
+  evidence/seal_attempts.jsonl  alignment sweep, all rejected
+  evidence/archive.pack         archive snapshot (custom format), 2026-09-15 02:15 UTC
+  metadata/calibration.plate    seal-room calibration plate (fixture 8f4c1ab2)
+  metadata/build.info           v2.3.0 build identity
+  bin/ark-mcp-server            v2.3.0 service binary (as deployed)
+  bin/ark-mcp-server.fix        v2.3.1 corrected build
