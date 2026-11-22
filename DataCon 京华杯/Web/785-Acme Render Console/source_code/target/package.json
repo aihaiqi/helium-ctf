@@ -1,0 +1,14 @@
+{
+  "name": "acme-render-console",
+  "private": true,
+  "version": "1.0.1",
+  "description": "Acme Render Console challenge service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node ./server.js"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "handlebars": "4.7.8"
+  }
+}

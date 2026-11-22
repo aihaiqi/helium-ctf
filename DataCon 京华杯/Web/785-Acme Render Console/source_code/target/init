@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+mount -t proc proc /proc 2>/dev/null || true
+mount -t sysfs sysfs /sys 2>/dev/null || true
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+mount -t tmpfs tmpfs /run 2>/dev/null || true
+
+# Mount the platform-provided answer volume read-only inside the guest.
+chmod 0700 /root
+mkdir -p /root/answers
+if ! mount -t 9p -o trans=virtio,version=9p2000.L,ro,cache=none answers /root/answers; then
+  echo 'ctf-init: unable to mount runtime answer volume' >&2
+  poweroff -f 2>/dev/null || true
+  exit 1
+fi
+# The platform injects the answer after creating the outer container. Keep the
+# guest alive until that happens; QEMU's 9p mount observes the later write.
+while [ ! -s /root/answers/flag ]; do
+  sleep 1
+done
+ln -sf /root/answers/flag /root/flag
+
+ulimit -c 0
+if [ -w /proc/sys/user/max_user_namespaces ]; then
+  echo 0 > /proc/sys/user/max_user_namespaces
+fi
+if [ -w /proc/sys/kernel/io_uring_disabled ]; then
+  echo 2 > /proc/sys/kernel/io_uring_disabled
+fi
+
+ip link set lo up 2>/dev/null || true
+ip link set eth0 up 2>/dev/null || true
+ip addr add 10.0.2.15/24 dev eth0 2>/dev/null || true
+ip route add default via 10.0.2.2 2>/dev/null || true
+
+su -s /bin/sh -c 'export NODE_ENV=production; exec /usr/local/bin/node /opt/app/server.js' ctf &
+app_pid=$!
+trap 'kill "$app_pid" 2>/dev/null || true; poweroff -f 2>/dev/null || true' INT TERM
+
+while kill -0 "$app_pid" 2>/dev/null; do
+  sleep 1
+done
+exit 1

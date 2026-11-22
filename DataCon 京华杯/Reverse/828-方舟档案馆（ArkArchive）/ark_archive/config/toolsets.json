@@ -1,0 +1,41 @@
+{
+  "toolsets": {
+    "archive.reader": [
+      "archive.list",
+      "archive.search",
+      "archive.fetch",
+      "archive.export"
+    ],
+    "archive.admin": [
+      "archive.list",
+      "archive.search",
+      "archive.fetch",
+      "archive.export",
+      "archive.verify",
+      "archive.seal",
+      "archive.purge",
+      "archive.health"
+    ],
+    "archive.reconcile.job": [
+      "archive.list",
+      "archive.search",
+      "archive.verify"
+    ]
+  },
+  "_notes": {
+    "CHG-2214": {
+      "date": "2026-09-14",
+      "action": "delist_tool",
+      "tool": "archive.reconcile",
+      "detail": "archive.reconcile removed from every toolset; tools/list no longer advertises it. Cleanup deferred to v2.4 (ARC-1188, open)."
+    },
+    "history": {
+      "v2.1.4": {
+        "archive.reconcile.job": ["archive.list", "archive.search", "archive.verify", "archive.reconcile"]
+      },
+      "v2.2.x": {
+        "archive.reconcile.job": ["archive.list", "archive.search", "archive.verify", "archive.reconcile"]
+      }
+    }
+  }
+}

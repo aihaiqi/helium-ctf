@@ -1,0 +1,29 @@
+2026-09-08T03:00:04Z info consolidate pack_store=evidence/archive.pack action=snapshot note=nightly
+2026-09-08T14:31:20Z audit actor=u.mira.chen sid=sess-0908-41c2 event=session.open toolset=archive.admin result=ok
+2026-09-08T14:31:24Z audit actor=u.mira.chen sid=sess-0908-41c2 event=tools.list advertised=8 result=ok
+2026-09-09T11:02:37Z audit actor=u.j.torres sid=sess-0909-b0e4 event=tools.call tool=archive.export target=ARK-1173 result=ok
+2026-09-10T22:41:09Z warn gateway ark-gw01 event=sidecar.handshake retry=1 result=ok
+2026-09-11T05:12:44Z audit actor=svc-archive-legacy sid=sess-0911-9931 event=session.open toolset=archive.reconcile.job result=ok
+2026-09-11T05:12:46Z audit actor=svc-archive-legacy sid=sess-0911-9931 event=tools.list advertised=4 tools=archive.list,archive.search,archive.verify,archive.reconcile result=ok note=v2.2.x era
+2026-09-11T05:13:02Z audit actor=svc-archive-legacy sid=sess-0911-9931 event=tools.call tool=archive.reconcile job=rc-20260911-0112 target=ARK-2450 result=ok bytes_out=2188 truncated=true policy=output_limit
+2026-09-12T09:40:17Z audit actor=u.d.okafor sid=sess-0912-77fe event=ticket.close ticket=ARC-1149 result=ok note=no vaults pending seal; nothing to do
+2026-09-12T16:55:20Z audit actor=u.d.okafor sid=sess-0912-77fe event=tools.call tool=archive.verify target=ARK-2047 result=ok
+2026-09-14T06:02:11Z info deploy version=v2.3.0 build_id=8f4c1ab2 build_time=2026-09-14T03:21:07Z actor=platform-ops
+2026-09-14T06:02:31Z info config toolsets=reloaded change=CHG-2214 delisted=archive.reconcile note=registry cleanup deferred to v2.4 (ARC-1188, open)
+2026-09-14T14:31:20Z audit actor=u.mira.chen sid=sess-0914-41c2 event=session.open toolset=archive.admin result=ok
+2026-09-14T14:31:22Z audit actor=u.mira.chen sid=sess-0914-41c2 event=tools.list advertised=8 result=ok
+2026-09-14T14:31:40Z audit actor=u.mira.chen sid=sess-0914-41c2 event=tools.call tool=archive.search query=ARK-7734 result=ok
+2026-09-14T14:31:52Z deny actor=u.mira.chen sid=sess-0914-41c2 event=tools.call tool=archive.fetch target=ARK-7734 reason=record_sealed
+2026-09-15T02:14:02Z audit actor=svc-archive-legacy sid=sess-0915-7f3a event=session.open toolset=archive.reconcile.job result=ok
+2026-09-15T02:14:03Z audit actor=svc-archive-legacy sid=sess-0915-7f3a event=tools.list advertised=3 result=ok note=archive.reconcile not advertised (CHG-2214)
+2026-09-15T02:14:05Z audit actor=svc-archive-legacy sid=sess-0915-7f3a event=tools.call tool=archive.list result=ok
+2026-09-15T02:14:11Z deny actor=svc-archive-legacy sid=sess-0915-7f3a event=tools.call tool=archive.fetch target=ARK-7734 reason=record_sealed
+2026-09-15T02:14:26Z audit actor=svc-archive-legacy sid=sess-0915-7f3a event=tools.call tool=archive.reconcile job=rc-20260915-0147 target=ARK-7734 result=ok bytes_out=2048 truncated=true policy=output_limit note=delisted tool executed successfully
+2026-09-15T02:15:11Z info consolidate pack_store=evidence/archive.pack action=snapshot entries=5 vault=ARK-7734 note=tombstone; retention wipe not scheduled (ARC-1150)
+2026-09-15T02:15:47Z info consolidate pack_store=evidence/archive.pack action=index.rewrite entries=8 note=three rescue copies added under job=rc-20260915-0147 ticket=ARC-1150; sealing identity unchanged
+2026-09-15T05:10:54Z info sealroom fixture=8f4c1ab2 event=reseal.sweep attempts=64 target=vault.bin result=all_rejected note=all 64 alignments tried without the plate; records in evidence/seal_attempts.jsonl
+2026-09-16T09:41:15Z note analyst=u.mira.chen event=sealroom.visit fixture=8f4c1ab2 result=plate_recorded note=alignment is a manual cell count; OCR unreliable on the etched figure (metadata/calibration.plate)
+2026-09-16T11:48:40Z info deploy version=v2.3.1 build_id=c73d90e4 change=CHG-2231 note=dispatch-level toolset enforcement (ARC-1201); new code E_TOOLSET_AUTHZ=-32010
+2026-09-16T12:10:19Z audit actor=svc-archive-legacy sid=sess-0916-1e55 event=tools.call tool=archive.reconcile job=rc-20260916-0201 target=ARK-7734 result=denied code=E_TOOLSET_AUTHZ note=expected behavior on v2.3.1
+2026-09-16T09:20:44Z audit actor=u.j.torres sid=sess-0916-d90b event=session.open toolset=archive.reader result=ok
+2026-09-17T08:03:27Z warn gateway ark-gw01 event=capture.retention note=sessions 0908/0914/0915/0916 retained for INC-2026-0917-04
