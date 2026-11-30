@@ -462,6 +462,9 @@ Helium-CTF 是一个 **CTF 比赛辅助工具**，仅供安全研究和教育用
 
 - **应用内反馈**：关于页 → 提交反馈（推荐，可自动附加运行环境信息）
 - **官网**：[aihaiqi.cn/helium-ctf](https://aihaiqi.cn/helium-ctf/)
+- **微信公众号**：扫码关注，获取更新与使用技巧
+
+  ![Helium-CTF 公众号二维码](qrcode_Helium-CTF.jpg)
 
 ---
 
