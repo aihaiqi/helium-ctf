@@ -10,6 +10,15 @@ Helium-CTF 是一个专为 CTF（Capture The Flag）网络安全比赛打造的�
 
 ---
 
+## 加入社区
+
+| 微信公众号 | QQ 群 |
+|:---:|:---:|
+| ![Helium-CTF 公众号](qrcode_Helium-CTF.jpg) | ![Helium-CTF QQ 群](qq_group_qrcode.jpg) |
+| 获取更新与使用技巧 | 交流解题思路与问题反馈 |
+
+---
+
 ## 目录
 
 - [为什么选择 Helium-CTF](#为什么选择-helium-ctf)
@@ -390,9 +399,47 @@ Windows 上还有个细节：GUI 程序 spawn 控制台程序会连弹十几个�
 
 ## 版本历史
 
+### v1.0.5 (2026-11)
+
+当前版本。接入 DataCon 京华杯，AI 解题支持批量排队，四个解题页面收拢为「赛题中心」。
+
+**「京华杯」DataCon 平台接入**
+- 题目下载页新增 DataCon 赛项，粘贴比赛页链接或填赛事 ID（留空默认京华杯）
+- 主站 Token 仅保存在本机，用于拉取赛题与附件
+- 场景题一键开启容器，地址自动写回 `题目.md`
+
+![DataCon 绑定，赛事 ID 留空即「京华杯」](https://mmbiz.qpic.cn/sz_mmbiz_png/pboI5PACA0Zk5HqbwQibaNI60JcVAfEdWO0CiaRXSIJ9IOuTrLKARp2ej3TQl2iajL4b1wVRibUvmMTN7FlnPzWdc3iaHktVfMicyv1FBuwbytjaU/640?wx_fmt=png)
+
+**AI 批量解题**
+- 下载页勾选多题，点「批量解题」进入队列
+- 每题独立会话，最多 3 路并发，其余排队
+- AI 页顶部显示正在跑/排队数量，可取消或一键停止
+- 解出 flag 自动停止，不继续消耗额度；已解出的题默认不勾选
+
+![AI 页顶部显示正在跑与排队中的题数](https://mmbiz.qpic.cn/mmbiz_png/pboI5PACA0Yjeiak77KibBVP5DgiczhmkDeV1BiaCge1IxicsGeTvSibYYnsFm6W9DPr3LZhszIrueTibVFxwwTha0GssGfnBa5gQOxPeG6WuwTvdM/640?wx_fmt=png)
+
+**赛题中心**
+- 「题目下载 / AI 解题 / Flag 记录 / 笔记」收拢为一个页面，四个子页签
+- 全页签 KeepAlive，切换不重建：AI 批量队列切出去看 flag，切回来流式输出还在原地
+- 旧地址 `/ai` `/downloads` `/flags` `/notes` 自动重定向，query 不丢
+
+![赛题中心四个页签切换](https://mmbiz.qpic.cn/sz_mmbiz_png/pboI5PACA0aWEksmmUcU9we71CHCZEJN8ESicicHzHAY7wBz08Glnm0YofkpgtpXO2RXhFAGOpv6XGSWGsLtX7B3BQkZHVNicwaPpFtPdZGWls/640?wx_fmt=png)
+
+**Linux 解题环境**
+- WSL 导入 Ubuntu 改用清华镜像，下载更快
+- WSL2 不可用时自动回退 WSL1
+
+**其他**
+- 自动保存默认关闭：AI 识别到 flag 先停下，确认后再写入
+- Writeup 整理默认开启：解出后自动整理成规范记录
+- macOS 安装包上线：支持 macOS 11+，Intel 和 Apple Silicon 都有对应架构
+- 修复粉丝反馈的两个问题
+
+![macOS 安装包](https://mmbiz.qpic.cn/sz_mmbiz_png/pboI5PACA0aLmQTq7gB79iaeONPdm0ECZ5UibdGzr05FpO07dib1gibzPStyYH95icSLjtryMpsb9f4dtaJxjdRUV0OoeD0nHlicUg7dzQVv3J16E/640?wx_fmt=png)
+
 ### v1.0.3 (2026-11-06)
 
-当前版本。从 1.0.2 到现在攒了一个大版本，新增三个页面级模块：
+新增三个页面级模块：
 
 - **AI 解题工作区**：全新的页面，不是改版。模型配置、代码执行、工具调用逐次确认、flag 校验、自动生成 Writeup
 - **AWD 攻防模式**：指挥所 + 作战单元 + 情报库，预算硬约束，自动攻防
@@ -431,20 +478,26 @@ SHA-256：`17934D6D8FA996323A4D6522E8859EDC0AA78FDFC5C090126245EB7A3C101983`
 
 ### 安装
 
-1. 下载仓库根目录下的 [Helium-CTF_1.0.3_x64-setup.exe](Helium-CTF_1.0.3_x64-setup.exe)（3.35 MB），或从[官网](https://aihaiqi.cn/helium-ctf/)获取
+1. 下载仓库根目录下的安装包，或从[官网](https://aihaiqi.cn/helium-ctf/)获取：
+   - Windows：[Helium-CTF_1.0.5_x64-setup.exe](Helium-CTF_1.0.5_x64-setup.exe)
+   - macOS：[Helium-CTF_1.0.5_x64.dmg](Helium-CTF_1.0.5_x64.dmg)（Intel / Apple Silicon）
 2. （可选）校验 SHA-256：
    ```powershell
-   certutil -hashfile Helium-CTF_1.0.3_x64-setup.exe SHA256
+   certutil -hashfile Helium-CTF_1.0.5_x64-setup.exe SHA256
    ```
 3. 双击安装，覆盖安装不会清除已有配置
+
+**macOS 首次打开提示「已损坏」？**
+- 方法一：右键点应用 → 选「打开」→ 在弹窗里再点一次「打开」
+- 方法二：终端执行 `xattr -dr com.apple.quarantine "/Applications/Helium-CTF.app"`
 
 ### 应用内更新
 
 设置 → 启动与更新 → 检查更新 → 下载更新 → 重启安装。更新包是签名校验过的，校验不过不会装。
 
-### 升级到 1.0.3
+### 升级到 1.0.5
 
-**升级不会清你的配置。** 主机、工具预设、AI 会话、拉过的赛题、Flag 记录都在本地数据目录，覆盖安装只换程序本体。
+**升级不会清你的配置。** 题目目录、会话记录、平台绑定都在本地数据目录，覆盖安装只换程序本体。
 
 ---
 
