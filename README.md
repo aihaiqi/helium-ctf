@@ -479,11 +479,11 @@ SHA-256：`17934D6D8FA996323A4D6522E8859EDC0AA78FDFC5C090126245EB7A3C101983`
 ### 安装
 
 1. 下载仓库根目录下的安装包，或从[官网](https://aihaiqi.cn/helium-ctf/)获取：
-   - Windows：[Helium-CTF_1.0.5_x64-setup.exe](Helium-CTF_1.0.5_x64-setup.exe)
+   - Windows：[Helium-CTF_1.0.6_x64-setup.exe](Helium-CTF_1.0.6_x64-setup.exe)
    - macOS：[Helium-CTF_1.0.5_x64.dmg](Helium-CTF_1.0.5_x64.dmg)（Intel / Apple Silicon）
 2. （可选）校验 SHA-256：
    ```powershell
-   certutil -hashfile Helium-CTF_1.0.5_x64-setup.exe SHA256
+   certutil -hashfile Helium-CTF_1.0.6_x64-setup.exe SHA256
    ```
 3. 双击安装，覆盖安装不会清除已有配置
 
