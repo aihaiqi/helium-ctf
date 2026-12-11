@@ -1,0 +1,56 @@
+﻿Helium-CTF 最终用户许可协议（EULA）
+
+版本：1.0    生效日期：2026-12-11
+著作权人：aihaiqi（以下称“许可方”）
+
+重要提示：继续安装或使用本软件，即表示你已阅读、理解并同意本协议全部条款。
+如不同意，请点击“取消”并删除已下载的安装包。
+
+一、许可范围
+许可方授予你一项个人的、非独占的、不可转让的、可撤销的许可，仅限用于：
+1. 在你拥有或控制的设备上安装并运行本软件，用于个人学习、教学与 CTF 竞赛；
+2. 为备份目的保留一份安装包的完整副本。
+
+二、使用限制
+你不得：
+1. 复制、分发、出租、出借、出售、转让本软件，或将其整合进任何商业产品或服务；
+2. 对本软件进行反向工程、反编译、反汇编，或试图获取其源代码、算法与内部逻辑；
+3. 修改、翻译、演绎本软件，或移除、遮蔽、篡改其中的版权声明、商标与标识；
+4. 使用本软件的名称、图标、界面设计申请商标、软件著作权，或进行混淆性使用；
+5. 绕过或破坏本软件的授权校验、更新校验与安全机制。
+
+三、合法使用
+本软件为 CTF 竞赛与网络安全学习工具。你承诺仅对拥有合法授权或明确许可的目标
+使用其中的探测、分析类功能；不得用于未经授权的入侵、扫描、攻击或任何违法活动。
+因违反前述承诺产生的一切后果由你自行承担。
+
+四、第三方组件
+本软件包含的开源组件依其各自许可证授权，清单见随附 NOTICE 文件。本协议不影响你
+依该等许可证享有的权利。
+
+五、数据与联网
+1. 本软件默认在本机处理数据，你选择的文件只登记路径，不上传；
+2. 仅在以下情形联网：检查更新、你主动配置的 AI 服务、你主动触发的软件包安装；
+3. 使用 AI 功能时的数据会发送至你自行填写的服务地址，请自行评估其隐私政策。
+
+六、免责与责任限制
+本软件按“现状”提供，不附带任何明示或默示的担保。在适用法律允许的最大范围内，
+许可方不对因使用或无法使用本软件造成的任何直接、间接、附带或后果性损失承担责任。
+
+七、终止
+你违反本协议任一条款时，本许可自动终止，你应立即停止使用并删除本软件的全部副本。
+
+八、其他
+本协议适用中华人民共和国法律，以中文版本为准。如需商业授权、OEM 集成或再分发许可，
+请联系许可方。
+
+---
+
+Helium-CTF End User License Agreement (summary)
+
+By installing or using this software you agree to the terms above. This is
+proprietary software licensed, not sold. Copying, redistribution, modification,
+reverse engineering and commercial use are prohibited without prior written
+permission. Use is limited to lawful learning, CTF competitions and authorized
+security testing. Third-party open-source components remain under their
+respective licenses (see NOTICE).

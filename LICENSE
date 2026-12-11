@@ -1,0 +1,45 @@
+Helium-CTF 专有软件许可协议
+Copyright (c) 2026 aihaiqi. All Rights Reserved.
+
+本软件（含可执行程序、资源文件与随附文档，以下称“本软件”）的著作权归 aihaiqi 所有。
+未经著作权人书面许可，任何人不得实施本协议未明确授予的行为。
+
+一、授予的权利
+在遵守本协议的前提下，著作权人授予你一项个人的、非独占的、不可转让的、可撤销的许可，
+仅限用于：
+1. 在你拥有或控制的设备上安装并运行本软件，用于个人学习、教学与 CTF 竞赛；
+2. 为备份目的保留一份安装包的完整副本。
+
+二、禁止的行为
+除前条明确授予的权利外，你不得：
+1. 复制、分发、出租、出借、出售、转让本软件，或将其整合进任何商业产品或服务；
+2. 对本软件进行反向工程、反编译、反汇编，或试图获取其源代码、算法与内部逻辑；
+3. 修改、翻译、演绎本软件，或移除、遮蔽、篡改其中的版权声明、商标与标识；
+4. 使用本软件的名称、图标、界面设计申请商标、软件著作权，或进行混淆性使用；
+5. 绕过或破坏本软件的授权校验、更新校验与安全机制。
+
+三、第三方组件
+本软件包含的开源组件依其各自许可证授权，清单见 NOTICE 文件。本协议不影响你依该等
+许可证享有的权利。
+
+四、终止
+你违反本协议任一条款时，本许可自动终止，你应立即停止使用并删除本软件的全部副本。
+
+五、免责
+本软件按“现状”提供，不附带任何明示或默示的担保。因使用本软件产生的任何直接或间接
+损失，著作权人不承担责任。本软件仅用于合法的学习、竞赛与经授权的安全测试，使用者应
+自行确保其行为符合所在地区法律法规。
+
+六、其他
+本协议适用中华人民共和国法律，以中文版本为准。如需商业授权、OEM 集成或再分发许可，
+请联系著作权人。
+
+---
+
+Proprietary software. Copyright (c) 2026 aihaiqi. All rights reserved.
+
+This software is licensed, not sold. No part of this software may be copied,
+modified, merged, published, distributed, sublicensed, sold, or reverse
+engineered without the prior written permission of the copyright holder.
+Use is limited to personal learning, teaching and CTF competitions. Third-party
+open-source components remain under their respective licenses (see NOTICE).
